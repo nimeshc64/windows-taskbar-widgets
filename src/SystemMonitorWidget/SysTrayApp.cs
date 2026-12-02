@@ -110,7 +110,8 @@ sealed class SysTrayApp : ApplicationContext
         _menu.Items.Add(new ToolStripSeparator());
         _menu.Items.Add("Task Manager…", null, (_, _) => SysFlyout.Open("taskmgr.exe"));
         Credit.AddToMenu(_menu);
-        _menu.Items.Add(new ToolStripSeparator());        _menu.Items.Add("Exit", null, (_, _) => ExitApp());
+        _menu.Items.Add(new ToolStripSeparator());
+        _menu.Items.Add("Exit", null, (_, _) => ExitApp());
 
         var fg = dark ? Color.FromArgb(240, 240, 240) : Color.FromArgb(26, 26, 26);
         _menu.BackColor = dark ? Color.FromArgb(43, 43, 43) : Color.FromArgb(249, 249, 249);

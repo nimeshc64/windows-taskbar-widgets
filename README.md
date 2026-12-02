@@ -5,7 +5,7 @@
 <h1 align="center">Taskbar Widgets for Windows</h1>
 
 <p align="center">
-  Small, native widgets that live right on the Windows taskbar: battery, sound, system stats, media, network, developer tools, quick system tools and macOS-style notifications.
+  Small, native widgets that live right on the Windows taskbar: calendar, battery, sound, system stats, media, network, developer tools, quick system tools and macOS-style notifications.
 </p>
 
 <p align="center">
@@ -25,6 +25,7 @@
 
 - [Download and install](#download-and-install)
 - [The widgets](#the-widgets)
+  - [Calendar](#calendar)
   - [Bluetooth Battery](#bluetooth-battery)
   - [Audio Control](#audio-control)
   - [System Monitor](#system-monitor)
@@ -55,6 +56,31 @@ Get the latest files from the [**Releases**](../../releases/latest) page.
 Each widget has a tray icon. **Right-click it** (or the widget on the taskbar) for its options, including **Start with Windows** and **Exit**. Don't want a widget? Exit it and turn off *Start with Windows*.
 
 ## The widgets
+
+### Calendar
+
+<img src="docs/screenshots/calendar.png" alt="Calendar panel">
+
+A full month calendar that shows events from all your calendars in one place.
+
+- Today's date and your **next event** on the taskbar ("in 12 min · Standup")
+- Month view with each day's events and a colour per calendar, plus a list of the selected day's events
+- **Connect any calendar** with its iCal link: Google Calendar, Outlook / Microsoft 365, iCloud, Proton, Fastmail and others. Recurring events and time zones are supported.
+- **Join** button for Google Meet, Zoom, Teams and Webex links, in the day list and on the taskbar from 10 minutes before a meeting until it ends
+- **Quick add in plain English**: type `Lunch with Sam tomorrow 1pm 45m`, `Review 2-3pm`, `Dentist fri at 3` or `Call mom in 30 min`. A preview shows what will be added before you press Enter. Events go to *My events* (stored on your PC); a link in the text becomes the meeting link.
+- **Edit your events**: click one of *My events* to change its title, date, time, duration, meeting link or note, or delete it. While editing, clicking a day in the month picks that date.
+- **Reminders** a few minutes before each event, in a card with **Join**, **Snooze 5 min** and **Dismiss**
+- Keyboard: arrow keys move between days, Page Up / Page Down change month, Esc leaves the editor
+
+**Connect a calendar:** open the calendar, click **Calendars**, paste the calendar's iCal (.ics) link and click **Add**.
+
+| Calendar | Where to find the iCal link |
+|---|---|
+| Google | Calendar settings → your calendar → *Integrate calendar* → **Secret address in iCal format** |
+| Outlook / Microsoft 365 | Settings → Calendar → *Shared calendars* → *Publish a calendar* → **ICS** link |
+| iCloud | Share the calendar as a *Public Calendar* and copy the link |
+
+Connected calendars are read-only and refresh every 15 minutes (you can change this). Keep secret iCal links private: anyone with the link can read that calendar.
 
 ### Bluetooth Battery
 
@@ -197,6 +223,7 @@ dotnet run --project src/NetworkWidget
 ```
 src/
   BluetoothBatteryWidget/   also holds the shared code (taskbar docking, theme, panels)
+  CalendarWidget/
   AudioControlWidget/
   SystemMonitorWidget/
   NowPlayingWidget/
@@ -217,7 +244,7 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-The workflow builds the 8 single-file exes, the portable zip and the MSI installer, then publishes them on a new GitHub release. You can also start it by hand from the **Actions** tab (*Release → Run workflow*) and type a version.
+The workflow builds the 9 single-file exes, the portable zip and the MSI installer, then publishes them on a new GitHub release. You can also start it by hand from the **Actions** tab (*Release → Run workflow*) and type a version.
 
 ## License
 

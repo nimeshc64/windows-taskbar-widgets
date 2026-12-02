@@ -124,7 +124,8 @@ sealed class SoundTrayApp : ApplicationContext
         _menu.Items.Add("Sound settings…", null, (_, _) => SoundFlyout.Open("ms-settings:sound"));
         _menu.Items.Add("Volume mixer…", null, (_, _) => SoundFlyout.Open("ms-settings:apps-volume"));
         Credit.AddToMenu(_menu);
-        _menu.Items.Add(new ToolStripSeparator());        _menu.Items.Add("Exit", null, (_, _) => ExitApp());
+        _menu.Items.Add(new ToolStripSeparator());
+        _menu.Items.Add("Exit", null, (_, _) => ExitApp());
 
         var fg = dark ? Color.FromArgb(240, 240, 240) : Color.FromArgb(26, 26, 26);
         _menu.BackColor = dark ? Color.FromArgb(43, 43, 43) : Color.FromArgb(249, 249, 249);

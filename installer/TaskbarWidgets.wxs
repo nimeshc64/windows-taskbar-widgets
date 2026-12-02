@@ -1,4 +1,4 @@
-<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package Name="Taskbar Widgets"
            Manufacturer="Nimesh Jayaweera"
            Version="$(var.Version)"
@@ -37,6 +37,7 @@
       <Shortcut Id="ScDevTools" Name="Developer Tools Widget" Target="[INSTALLFOLDER]DevToolsWidget.exe" WorkingDirectory="INSTALLFOLDER" />
       <Shortcut Id="ScNetwork" Name="Network Widget" Target="[INSTALLFOLDER]NetworkWidget.exe" WorkingDirectory="INSTALLFOLDER" />
       <Shortcut Id="ScSysTools" Name="System Tools Widget" Target="[INSTALLFOLDER]SystemToolsWidget.exe" WorkingDirectory="INSTALLFOLDER" />
+      <Shortcut Id="ScCalendar" Name="Calendar Widget" Target="[INSTALLFOLDER]CalendarWidget.exe" WorkingDirectory="INSTALLFOLDER" />
       <Shortcut Id="ScNotify" Name="Notifications Widget" Target="[INSTALLFOLDER]NotificationsWidget.exe" WorkingDirectory="INSTALLFOLDER" />
       <RemoveFolder Id="RemoveMenuDir" On="uninstall" />
       <RemoveFolder Id="RemoveInstallDir" Directory="INSTALLFOLDER" On="uninstall" />
@@ -50,15 +51,15 @@
     </Feature>
 
     <SetProperty Id="WixQuietExec64CmdLine" Sequence="execute" Before="StopWidgets"
-                 Value="&quot;[System64Folder]taskkill.exe&quot; /f /im BluetoothBatteryWidget.exe /im AudioControlWidget.exe /im SystemMonitorWidget.exe /im NowPlayingWidget.exe /im DevToolsWidget.exe /im NetworkWidget.exe /im SystemToolsWidget.exe /im NotificationsWidget.exe" />
+                 Value="&quot;[System64Folder]taskkill.exe&quot; /f /im BluetoothBatteryWidget.exe /im AudioControlWidget.exe /im SystemMonitorWidget.exe /im NowPlayingWidget.exe /im DevToolsWidget.exe /im NetworkWidget.exe /im SystemToolsWidget.exe /im NotificationsWidget.exe /im CalendarWidget.exe" />
     <CustomAction Id="StopWidgets" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec64" Execute="immediate" Return="ignore" />
 
     <SetProperty Id="CleanStartup" Sequence="execute" Before="CleanStartup"
-                 Value="&quot;[System64Folder]cmd.exe&quot; /c for %a in (BluetoothBatteryWidget AudioControlWidget SystemMonitorWidget NowPlayingWidget DevToolsWidget NetworkWidget SystemToolsWidget NotificationsWidget) do reg delete &quot;HKCU\Software\Microsoft\Windows\CurrentVersion\Run&quot; /v %a /f" />
+                 Value="&quot;[System64Folder]cmd.exe&quot; /c for %a in (BluetoothBatteryWidget AudioControlWidget SystemMonitorWidget NowPlayingWidget DevToolsWidget NetworkWidget SystemToolsWidget NotificationsWidget CalendarWidget) do reg delete &quot;HKCU\Software\Microsoft\Windows\CurrentVersion\Run&quot; /v %a /f" />
     <CustomAction Id="CleanStartup" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec64" Execute="deferred" Impersonate="yes" Return="ignore" />
 
     <CustomAction Id="StartWidgets" Directory="INSTALLFOLDER" Execute="immediate" Return="asyncNoWait"
-                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /c start &quot;&quot; &quot;[INSTALLFOLDER]BluetoothBatteryWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]AudioControlWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]SystemMonitorWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]NowPlayingWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]DevToolsWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]NetworkWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]SystemToolsWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]NotificationsWidget.exe&quot;" />
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /c start &quot;&quot; &quot;[INSTALLFOLDER]BluetoothBatteryWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]AudioControlWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]SystemMonitorWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]NowPlayingWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]DevToolsWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]NetworkWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]SystemToolsWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]NotificationsWidget.exe&quot; &amp; start &quot;&quot; &quot;[INSTALLFOLDER]CalendarWidget.exe&quot;" />
 
     <InstallExecuteSequence>
       <Custom Action="StopWidgets" Before="InstallValidate" />

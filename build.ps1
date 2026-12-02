@@ -17,7 +17,8 @@ $widgets = @(
     'DevToolsWidget',
     'NetworkWidget',
     'SystemToolsWidget',
-    'NotificationsWidget'
+    'NotificationsWidget',
+    'CalendarWidget'
 )
 
 function Invoke-Checked([scriptblock]$Command) {

@@ -95,7 +95,7 @@ static class Native
 
     public static readonly string[] StripOrder =
     {
-        "System Tools Widget", "Network Widget", "Developer Tools Widget", "Now Playing Widget",
+        "Calendar Widget", "System Tools Widget", "Network Widget", "Developer Tools Widget", "Now Playing Widget",
         "System Monitor Widget", "Audio Control Widget", "Bluetooth Battery Widget",
     };
 

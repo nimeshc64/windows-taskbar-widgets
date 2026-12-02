@@ -278,7 +278,8 @@ sealed class ToolsTrayApp : ApplicationContext
         if (_widget != null) _menu.Items.Add("Reset widget position", null, (_, _) => _widget?.ResetPosition());
         _menu.Items.Add(new ToolStripSeparator());
         Credit.AddToMenu(_menu);
-        _menu.Items.Add(new ToolStripSeparator());        _menu.Items.Add("Exit", null, (_, _) => ExitApp());
+        _menu.Items.Add(new ToolStripSeparator());
+        _menu.Items.Add("Exit", null, (_, _) => ExitApp());
         AppFiles.ThemeMenu(_menu);
     }
 

@@ -264,7 +264,8 @@ sealed class NotifyApp : ApplicationContext
             { Checked = AppFiles.StartupEnabled(AppName) });
         _menu.Items.Add(new ToolStripSeparator());
         Credit.AddToMenu(_menu);
-        _menu.Items.Add(new ToolStripSeparator());        _menu.Items.Add("Exit", null, (_, _) => { _icon.Visible = false; _icon.Dispose(); ExitThread(); });
+        _menu.Items.Add(new ToolStripSeparator());
+        _menu.Items.Add("Exit", null, (_, _) => { _icon.Visible = false; _icon.Dispose(); ExitThread(); });
         AppFiles.ThemeMenu(_menu);
     }
 
